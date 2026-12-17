@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>mr unwanted</title>
+<meta name="claude:search" content="A personal blog called mr unwanted with separate pages for home, all posts, single posts, about and contact. Posts are written in Bengali with an English version alongside. Bold dark hero, post cards, light and dark modes. Similar to a personal writing journal.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f1f7;--surface:#fff;--ink:#1a1a2e;--muted:#5d5d78;--accent:#0f766e;--hi:#f6c945;--line:#dcdbe8;--bar:#1a1a2e;--barink:#f2f1f7;
+box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12121c;--surface:#1b1b2a;--ink:#ecebf5;--muted:#a3a3bd;--accent:#4fd1c5;--line:#2e2e44;--bar:#0a0a12}}
+:root[data-theme="dark"]{--bg:#12121c;--surface:#1b1b2a;--ink:#ecebf5;--muted:#a3a3bd;--accent:#4fd1c5;--line:#2e2e44;--bar:#0a0a12}
+html{scroll-padding-top:90px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.8 "Hind Siliguri",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bar);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bar);color:var(--barink)}
+.bar{max-width:920px;margin:0 auto;padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.logo{font:800 1.3rem Fraunces,serif;color:var(--barink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--hi);display:inline-block}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--barink);text-decoration:none;padding:2px 14px;border-radius:20px;font:.95rem system-ui,sans-serif}
+nav a:hover{background:#ffffff22}
+nav a.on{background:var(--hi);color:#1a1a2e;font-weight:600}
+#theme{background:none;border:1px solid #6b6b88;color:var(--barink);border-radius:20px;font:600 .85rem system-ui,sans-serif;padding:2px 12px;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+main{max-width:920px;margin:0 auto;padding:32px 20px 56px;min-height:70vh}
+h1,h2,h3{font-family:Fraunces,"Noto Serif Bengali",serif;line-height:1.25;margin:0}
+.hero{position:relative;overflow:hidden;background:var(--bar);color:var(--barink);border-radius:24px;padding:64px 32px 56px;margin-bottom:44px;background-image:radial-gradient(circle at 92% 8%,#f6c94560 0,transparent 38%),radial-gradient(circle at 6% 110%,#0f766e90 0,transparent 45%)}
+.pill{display:inline-block;border:1px solid #6b6b88;border-radius:20px;padding:0 14px;font:.85rem system-ui,sans-serif;color:#cfcfe4;margin-bottom:20px}
+.hero h1{font-size:clamp(2.4rem,9vw,4.6rem);font-weight:800;letter-spacing:-.02em;max-width:11em}
+.hero p{margin:18px 0 0;max-width:32em;color:#c3c3da;font:1.1rem/1.7 system-ui,sans-serif}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;background:var(--hi);color:#1a1a2e;font:600 1rem system-ui,sans-serif;padding:11px 24px;border:0;border-radius:30px;text-decoration:none;cursor:pointer}
+.btn.alt{background:none;color:var(--barink);border:2px solid #6b6b88}
+.en{color:var(--muted);font:.95rem/1.7 system-ui,-apple-system,sans-serif}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 18px}
+.sec h2{font-size:1.6rem}
+.sec a{color:var(--accent);font:600 .95rem system-ui,sans-serif;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:20px}
+.card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+.card:hover,.card:focus-visible{border-color:var(--accent);transform:translateY(-3px)}
+.cover{height:110px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.cbody{padding:16px 20px 22px}
+.cbody h3{font-size:1.2rem;margin:2px 0 6px}
+.cat{font:600 .85rem system-ui,sans-serif;color:var(--accent)}
+.feat{display:flex}
+.feat .cover{width:38%;height:auto;flex:none;font-size:4.5rem}
+.feat h3{font-size:1.6rem}
+.list .card{display:flex;margin-bottom:16px}
+.list .cover{width:110px;height:auto;flex:none}
+@media(max-width:560px){.feat{display:block}.feat .cover{width:auto;height:120px}}
+.page h1{font-size:clamp(2rem,7vw,3rem);margin-bottom:8px}
+.page .lead{margin:0 0 28px;font-size:1.05rem}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.post .cover{height:150px;font-size:4.5rem}
+.pin{padding:28px 26px 32px}
+.post h1{font-size:clamp(1.7rem,6vw,2.4rem)}
+.post .meta{font:.9rem system-ui,sans-serif;color:var(--muted);margin:8px 0 22px}
+.lg{display:inline-block;font:600 .75rem system-ui,sans-serif;background:var(--bg);color:var(--muted);padding:0 10px;border-radius:10px;margin-bottom:4px}
+.post p{margin:0 0 14px;max-width:36em;font-size:1.1rem}
+.post p.en{margin:0 0 26px;font-size:1rem}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.pn a{color:var(--accent);font:600 .95rem system-ui,sans-serif;text-decoration:none}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px}
+.box p{margin:0 0 14px;font:1.05rem/1.7 system-ui,sans-serif}
+.av{width:64px;height:64px;border-radius:50%;background:var(--hi);color:#1a1a2e;display:flex;align-items:center;justify-content:center;font:800 1.4rem Fraunces,serif;margin-bottom:16px}
+.wa{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:6px 18px;font:600 1.1rem system-ui,sans-serif;margin:4px 0 16px}
+.box .btn{background:var(--accent);color:#fff}
+footer{text-align:center;color:var(--muted);font:.9rem system-ui,sans-serif;padding:0 20px 36px}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="#home"><i></i>mr unwanted</a>
+<nav id="nav"><a href="#home" data-p="home">Home</a><a href="#posts" data-p="posts">Posts</a><a href="#about" data-p="about">About</a><a href="#contact" data-p="contact">Contact</a></nav>
+<button id="theme" type="button">Dark</button>
+</div></header>
+<main id="app"></main>
+<footer>&copy; 2026 mr unwanted</footer>
+<script>
+var P=[
+{id:'post-1',d:'১৮ ডিসেম্বর ২০২৬ · 18 Dec 2026',c:'ভাবনা · Thoughts',e:'☕',g:'#f6c945',
+bt:'ভোরের চা আর একটি নতুন শুরু',et:'Morning tea and a fresh start',
+bs:'নতুন কিছু শুরু করতে বড় কোনো দিনের দরকার নেই।',es:"You don't need a special day to begin something new.",
+bb:'আজ সকালে জানালার ধারে বসে চা খেতে খেতে ভাবছিলাম, নতুন কিছু শুরু করতে বড় কোনো দিনের দরকার নেই। একটা সাধারণ সকালই যথেষ্ট। আজ থেকে ঠিক করেছি, প্রতিদিন অল্প করে লিখব। বড় কিছু নয়, শুধু মনে যা আসে। হয়তো কেউ পড়বে, হয়তো কেউ পড়বে না, তাতে কিছু যায় আসে না। লেখাটাই আসল।',
+eb:"This morning, sipping tea by the window, I thought: you don't need a special day to begin something new. An ordinary morning is enough. From today I've decided to write a little every day. Nothing big, just whatever comes to mind. Maybe someone will read it, maybe not, and that's fine. The writing is what matters."},
+{id:'post-2',d:'১৫ ডিসেম্বর ২০২৬ · 15 Dec 2026',c:'স্মৃতি · Memories',e:'🌧️',g:'#7dd3fc',
+bt:'ছোটবেলার বর্ষার দিন',et:'Rainy days of childhood',
+bs:'বৃষ্টি পড়লেই মনে পড়ে কাগজের নৌকা আর উঠোনের জল।',es:'Whenever it rains, I remember paper boats and a flooded courtyard.',
+bb:'তখন বৃষ্টি মানে ছিল ছুটি। স্কুল বন্ধ, মা খিচুড়ি চড়িয়েছেন, আর আমরা ভিজে ভিজে নৌকা ভাসাচ্ছি। এখন বৃষ্টি মানে ছাতা আর দেরি হওয়ার চিন্তা। কিন্তু মাঝে মাঝে ইচ্ছে করে আবার সেই উঠোনে ফিরে যাই।',
+eb:'Back then, rain meant a holiday. School was closed, Mum was cooking khichuri, and we were floating boats while getting soaked. Now rain means umbrellas and worrying about being late. But sometimes I wish I could go back to that courtyard.'},
+{id:'post-3',d:'১০ ডিসেম্বর ২০২৬ · 10 Dec 2026',c:'শেখা · Learning',e:'📚',g:'#86efac',
+bt:'নতুন কিছু শেখার সহজ নিয়ম',et:'A simple rule for learning something new',
+bs:'প্রতিদিন মাত্র ১৫ মিনিট দিন। এতেই অনেক দূর যাওয়া যায়।',es:'Give it just 15 minutes a day. You can go a long way.',
+bb:'আমি দেখেছি, একদিনে তিন ঘণ্টা পড়ার চেয়ে রোজ ১৫ মিনিট পড়া অনেক বেশি কাজে দেয়। কারণ মস্তিষ্ক বিরতির সময়ে শেখা জিনিস গুছিয়ে নেয়। তাই ছোট করে শুরু করুন, কিন্তু বাদ দেবেন না।',
+eb:"I've found that 15 minutes every day works far better than three hours in one sitting, because the brain organizes what it learned during the breaks. So start small, but don't skip days."}];
+function card(p,f){return '<a class="card'+(f?' feat':'')+'" href="#'+p.id+'"><div class="cover" style="background:'+p.g+'">'+p.e+'</div><div class="cbody"><span class="cat">'+p.c+'</span><h3>'+p.bt+'</h3><div class="en"><strong>'+p.et+'</strong><br>'+p.es+'</div></div></a>';}
+function view(h){
+ var m=P.filter(function(p){return p.id===h})[0],i=P.indexOf(m);
+ if(m){var pr=P[i-1],nx=P[i+1];
+  return '<article class="post"><div class="cover" style="background:'+m.g+'">'+m.e+'</div><div class="pin"><span class="cat">'+m.c+'</span><h1>'+m.bt+'</h1><div class="en"><strong>'+m.et+'</strong></div><div class="meta">'+m.d+'</div><span class="lg">বাংলা</span><p>'+m.bb+'</p><span class="lg">English</span><p class="en">'+m.eb+'</p><div class="pn"><a href="#posts">&larr; All posts</a>'+(nx?'<a href="#'+nx.id+'">Older post</a>':'')+(pr?'<a href="#'+pr.id+'">Newer post</a>':'')+'</div></div></article>';}
+ if(h==='posts')return '<div class="page"><h1>All posts</h1><p class="en lead">Every post is in Bengali and English.</p><div class="list">'+P.map(function(p){return card(p)}).join('')+'</div></div>';
+ if(h==='about')return '<div class="page"><h1>About</h1><p class="en lead">Who is behind mr unwanted.</p><div class="box"><div class="av">mu</div><p>I love to write. On this blog I share everyday experiences, short stories and things I have learned. Everything here is in my own words.</p><p>Each post is written in Bengali, with an English version right below it.</p></div></div>';
+ if(h==='contact')return '<div class="page"><h1>Contact</h1><p class="en lead">Say hello.</p><div class="box"><p>If you enjoyed a post or have something to say, message me on WhatsApp:</p><div class="wa">@mr.unwanted_1</div><br><button class="btn" id="cp" type="button">Copy username</button></div></div>';
+ return '<section class="hero"><span class="pill">Bengali + English blog</span><h1>Thoughts, stories &amp; things I learn.</h1><p>Small notes from everyday life, written in Bengali and English.</p><div class="btns"><a class="btn" href="#posts">Read posts</a><a class="btn alt" href="#about">About me</a></div></section><div class="sec"><h2>Latest posts</h2><a href="#posts">See all</a></div>'+card(P[0],true)+'<div class="grid">'+P.slice(1).map(function(p){return card(p)}).join('')+'</div>';
+}
+function route(){
+ var h=(location.hash||'#home').slice(1);
+ document.getElementById('app').innerHTML=view(h);
+ var cur=/^post-/.test(h)?'posts':h;
+ document.querySelectorAll('#nav a').forEach(function(a){a.className=a.dataset.p===cur?'on':'';});
+ var c=document.getElementById('cp');
+ if(c)c.addEventListener('click',function(){
+  try{navigator.clipboard.writeText('@mr.unwanted_1').then(function(){c.textContent='Copied!';},function(){c.textContent='Copy failed';});}catch(e){c.textContent='Copy failed';}
+ });
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+(function(){
+ var r=document.documentElement,t=document.getElementById('theme');
+ var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+ function set(){r.setAttribute('data-theme',dark?'dark':'light');t.textContent=dark?'Light':'Dark';}
+ set();t.addEventListener('click',function(){dark=!dark;set();});
+})();
+</script>
+</body>
+</html>
